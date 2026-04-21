@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shilunjas Puthan Theruvil | Food Safety & Hygiene Officer</title>
+    <style>
+        :root {
+            --navy: #1a1f2e;
+            --navy-light: #2a2f40;
+            --white: #ffffff;
+            --gold: #d4af37;
+            --gold-dark: #b8941f;
+            --gray: #6c757d;
+            --gray-light: #adb5bd;
+            --shadow: 0 10px 30px rgba(26, 31, 46, 0.3);
+            --shadow-hover: 0 20px 40px rgba(26, 31, 46, 0.4);
+            --error: #dc3545;
+        }
+
+        /* Global */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: var(--white);
+            color: var(--navy);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--gold-dark);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--navy);
+            z-index: 10000;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1rem;
+            padding-bottom: 4px;
+            position: relative;
+        }
+
+        nav a.active,
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        nav a.active::after,
+        nav a:hover::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 2px;
+            width: 100%;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        /* Section styles */
+        section {
+            padding: 100px 20px 80px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Hero */
+        #hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 0;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid var(--gold);
+            object-fit: cover;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: var(--gold);
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        #hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 0.5rem;
+            font-weight: 900;
+        }
+
+        #hero .job-title {
+            font-size: clamp(1.1rem, 3vw, 1.8rem);
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        #hero .tagline {
+            font-size: clamp(1rem, 2.8vw, 1.3rem);
+            max-width: 600px;
+            line-height: 1.4;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        /* Section headings */
+        section h2 {
+            font-size: clamp(2rem, 3vw, 3rem);
+            margin-bottom: 3rem;
+            color: var(--navy);
+            font-weight: 700;
+            text-align: center;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            border-radius: 3px;
+            background: var(--gold);
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* About Me */
+        #about p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--navy);
+        }
+
+        /* Timeline - Work Experience */
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: var(--gold);
+            border-radius: 2px;
+            z-index: 1;
+        }
+
+        .timeline-item {
+            position: relative;
+            background: var(--white);
+            box-shadow: var(--shadow);
+            border-radius: 12px;
+            padding: 1.5rem 2rem;
+            width: 45%;
+            margin: 2rem 0;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 55%;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border-radius: 50%;
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 4px var(--gold);
+            z-index: 3;
+        }
+
+        .timeline-item:nth-child(odd)::before {
+            right: -40px;
+        }
+
+        .timeline-item:nth-child(even)::before {
+            left: -40px;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .role {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--navy);
+        }
+
+        .dates {
+            font-weight: 600;
+            color: var(--gold);
+            font-size: 0.95rem;
+        }
+
+        .company {
+            font-size: 1rem;
+            color: var(--gray);
+            margin-bottom: 0.8rem;
+            font-style: italic;
+        }
+
+        .details-list {
+            list-style: none;
+            padding-left: 1.2rem;
+            color: var(--navy);
+            font-size: 0.95rem;
+        }
+
+        .details-list li {
+            position: relative;
+            margin-bottom: 0.6rem;
+            padding-left: 15px;
+        }
+
+        .details-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* Skills & Certifications */
+        #skills,
+        #certs {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .badges-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .badge {
+            background: var(--navy);
+            color: var(--gold);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            cursor: default;
+            user-select: none;
+            min-width: fit-content;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.3s ease;
+        }
+
+        .badge[data-editable='true'] {
+            cursor: text;
+            border-bottom: 2px dashed var(--gold);
+            user-select: text;
+        }
+
+        .badge .delete-btn {
+            background: none;
+            border: none;
+            color: var(--error);
+            font-weight: 900;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+            user-select: none;
+            transition: color 0.3s ease;
+        }
+
+        .badge .delete-btn:hover {
+            color: #a71d2a;
+        }
+
+        /* Certification Cards */
+        .cert-card {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            border-radius: 12px;
+            padding: 1.5rem 1.8rem;
+            text-align: center;
+            min-width: 280px;
+            position: relative;
+            cursor: default;
+            user-select: none;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .cert-card[data-editable='true'] {
+            cursor: text;
+            border-bottom: 2px dashed var(--gold);
+            user-select: text;
+        }
+
+        .cert-card .delete-btn {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            background: none;
+            border: none;
+            color: var(--error);
+            font-size: 1.2rem;
+            font-weight: 900;
+            cursor: pointer;
+            padding: 0;
+            user-select: none;
+            line-height: 1;
+            transition: color 0.3s ease;
+        }
+
+        .cert-card .delete-btn:hover {
+            color: #a71d2a;
+        }
+
+        /* Projects */
+        #projects .projects-grid {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            position: relative;
+            cursor: default;
+        }
+
+        .project-card[data-editable='true'] {
+            cursor: text;
+            border-bottom: 2px dashed var(--gold);
+            user-select: text;
+        }
+
+        .project-title {
+            font-weight: 700;
+            color: var(--navy);
+            font-size: 1.25rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .project-link {
+            margin-top: auto;
+            font-weight: 600;
+            color: var(--gold);
+            word-break: break-all;
+        }
+
+        .project-link:hover {
+            color: var(--gold-dark);
+            text-decoration: underline;
+        }
+
+        .project-desc {
+            font-size: 0.95rem;
+            color: var(--gray);
+            flex-grow: 1;
+        }
+
+        .project-card .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            background: none;
+            border: none;
+            color: var(--error);
+            font-weight: 900;
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 0;
+            user-select: none;
+            line-height: 1;
+            transition: color 0.3s ease;
+        }
+
+        .project-card .delete-btn:hover {
+            color: #a71d2a;
+        }
+
+        /* Contact */
+        #contact {
+            background: var(--navy);
+            color: var(--white);
+            padding-bottom: 120px;
+        }
+
+        #contact h2 {
+            color: var(--white);
+            margin-bottom: 3rem;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: grid;
+            gap: 1.2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .form-group label {
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            border-radius: 8px;
+            border: 2px solid transparent;
+            padding: 0.85rem 1rem;
+            font-size: 1rem;
+            font-family: inherit;
+            outline-offset: 2px;
+            transition: all 0.3s ease;
+            background-color: rgba(255 255 255 / 0.15);
+            color: var(--white);
+        }
+
+        ::placeholder {
+            color: #e5d79c77;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+            background-color: rgba(255 255 255 / 0.25);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button.send-btn {
+            background: var(--gold);
+            border: none;
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            align-self: flex-start;
+        }
+
+        button.send-btn:hover {
+            background: var(--gold-dark);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy);
+            color: var(--white);
+            text-align: center;
+            padding: 1.5rem 1rem;
+            position: relative;
+        }
+
+        footer .admin-login-btn {
+            position: absolute;
+            right: 1.5rem;
+            bottom: 1rem;
+            font-size: 0.85rem;
+            border: 1px solid var(--gold);
+            background: none;
+            color: var(--gold);
+            cursor: pointer;
+            padding: 0.3rem 0.75rem;
+            border-radius: 6px;
+            transition: background 0.3s ease, color 0.3s ease;
+            opacity: 0.4;
+            user-select: none;
+            user-drag: none;
+        }
+
+        footer .admin-login-btn:hover {
+            background: var(--gold);
+            color: var(--navy);
+            opacity: 1;
+        }
+
+        /* Admin Mode */
+        .admin-mode .editable,
+        .admin-mode [contenteditable="true"] {
+            border-bottom: 2px dashed var(--gold);
+            cursor: text !important;
+            outline: none !important;
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        .admin-mode .editable:focus,
+        .admin-mode [contenteditable="true"]:focus {
+            background: rgba(212, 175, 55, 0.15);
+            outline: none;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        /* Buttons for admin additions */
+        .admin-mode .admin-controls {
+            max-width: 1100px;
+            margin: 1rem auto 4rem;
+            text-align: center;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .admin-mode .admin-btn {
+            background: var(--gold);
+            color: var(--navy);
+            font-weight: 600;
+            padding: 0.65rem 1.5rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        .admin-mode .admin-btn:hover {
+            background: var(--gold-dark);
+        }
+
+        /* Delete Buttons */
+        .admin-mode .delete-btn {
+            display: inline-flex;
+        }
+
+        /* Hidden by default */
+        .delete-btn,
+        .admin-controls {
+            display: none;
+        }
+
+        /* Show in admin mode */
+        .admin-mode .delete-btn,
+        .admin-mode .admin-controls {
+            display: inline-flex !important;
+        }
+
+        /* Admin Mode profile image input */
+        .admin-mode .profile-image {
+            cursor: pointer;
+            border-color: var(--gold);
+        }
+
+        .admin-mode #profileImageInput {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                left: 40px !important;
+                width: calc(100% - 80px);
+            }
+
+            .timeline-item::before {
+                left: -30px !important;
+                right: auto !important;
+            }
+
+            .badges-container,
+            #certs .cert-cards,
+            #projects .projects-grid {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <ul>
+            <li><a href="#hero" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#experience" class="nav-link">Experience</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#certs" class="nav-link">Certifications</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="hero" class="fade-in">
+        <label for="profileImageInput" title="Click to upload profile photo" tabindex="0"
+            onkeydown="if(event.key==='Enter'||event.key===' ') { this.click(); event.preventDefault(); }">
+            <img src="https://res.cloudinary.com/dvk6rpyjp/image/upload/v1685691924/sample_profile_b85fiy.jpg"
+                alt="Profile Photo" id="profileImage" class="profile-image editable-image" />
+        </label>
+        <input type="file" id="profileImageInput" accept="image/*" />
+
+        <h1 class="editable" data-section="hero" data-field="name" contenteditable="false" tabindex="0"
+            aria-label="Full Name">Shilunjas Puthan Theruvil</h1>
+        <div class="job-title editable" data-section="hero" data-field="jobTitle" contenteditable="false" tabindex="0"
+            aria-label="Job Title">Food Safety & Hygiene Officer</div>
+        <p class="tagline editable" data-section="hero" data-field="tagline" contenteditable="false" tabindex="0"
+            aria-label="Tagline">Leading HACCP implementation and regulatory compliance in 4-star hospitality operations |
+            Abu Dhabi, UAE</p>
+    </section>
+
+    <section id="about" class="fade-in">
+        <h2>About Me</h2>
+        <p class="editable" data-section="about" data-field="aboutMe" contenteditable="false" tabindex="0"
+            aria-label="About Me Paragraph">
+            Experienced Food Safety and Hygiene Officer working in a prestigious 4-star hotel in Abu Dhabi. Skilled in
+            HACCP procedures, regulatory compliance, staff training, and maintaining the highest standards of hygiene
+            and food safety to ensure guest satisfaction and operational excellence.
+        </p>
+    </section>
+
+    <section id="experience" class="fade-in">
+        <h2>Work Experience</h2>
+        <div class="timeline" id="workTimeline">
+            <!-- Timeline items inserted dynamically -->
+        </div>
+        <div class="admin-controls" id="expAddControls">
+            <button class="admin-btn" id="addExperienceBtn" type="button">+ Add New Experience</button>
+        </div>
+    </section>
+
+    <section id="skills" class="fade-in">
+        <h2>Skills</h2>
+        <div class="badges-container" id="skillsContainer">
+            <!-- Skill badges inserted dynamically -->
+        </div>
+        <div class="admin-controls" id="skillsAddControls">
+            <button class="admin-btn" id="addSkillBtn" type="button">+ Add New Skill</button>
+        </div>
+    </section>
+
+    <section id="certs" class="fade-in">
+        <h2>Certifications</h2>
+        <div id="certsContainer" class="cert-cards" style="display:flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center;">
+            <!-- Certification cards inserted dynamically -->
+        </div>
+        <div class="admin-controls" id="certsAddControls">
+            <button class="admin-btn" id="addCertBtn" type="button">+ Add New Certification</button>
+        </div>
+    </section>
+
+    <section id="projects" class="fade-in">
+        <h2>Projects</h2>
+        <div class="projects-grid" id="projectsContainer">
+            <!-- Projects inserted dynamically -->
+        </div>
+        <div class="admin-controls" id="projectsAddControls">
+            <button class="admin-btn" id="addProjectBtn" type="button">+ Add New Project</button>
+        </div>
+    </section>
+
+    <section id="contact" class="fade-in">
+        <h2>Contact Me</h2>
+        <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+                <label for="contact-name">Name</label>
+                <input type="text" id="contact-name" name="name" placeholder="Your full name" required />
+                <span class="error" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+                <label for="contact-email">Email</label>
+                <input type="email" id="contact-email" name="email" placeholder="Your email address" required />
+                <span class="error" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+                <label for="contact-subject">Subject</label>
+                <input type="text" id="contact-subject" name="subject" placeholder="Subject" required />
+                <span class="error" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" placeholder="Your message" required></textarea>
+                <span class="error" aria-live="polite"></span>
+            </div>
+            <button type="submit" class="send-btn">Send</button>
+        </form>
+    </section>
+
+    <footer>
+        &copy; 2024 Shilunjas Puthan Theruvil — Food Safety & Hygiene Officer
+        <button class="admin-login-btn" id="adminLoginBtn" aria-label="Admin Login">Admin</button>
+    </footer>
+
+    <div id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" tabindex="-1"
+        style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.85);z-index:100000;align-items:center;justify-content:center;">
+        <div
+            style="background:white;padding:2rem 3rem;border-radius:12px;max-width:360px;width:90%;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,0.3);">
+            <h2 id="loginModalTitle" style="margin-bottom:1rem;color:#1a1f2e;">Admin Login</h2>
+            <input aria-label="Admin password" id="adminPasswordInput" type="password" placeholder="Enter password"
+                style="width:100%;padding:0.75rem 1rem;margin-bottom:1rem;border:2px solid #ccc;border-radius:6px;font-size:1rem;" />
+            <div id="loginError" style="color: var(--error); margin-bottom: 1rem; min-height: 1.2rem;"></div>
+            <button id="loginSubmitBtn" style="background: var(--gold); color: var(--navy); border:none; padding:0.75rem 1.5rem; font-weight:700; font-size:1.1rem; border-radius:6px; cursor:pointer;">Login</button>
+            <button id="loginCancelBtn" style="margin-top: 1rem; background:none; border:none; color:${'var(--navy)'}; cursor:pointer; font-size:1rem;">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            'use strict';
+            // Persistent data keys
+            const STORAGE_KEY = 'foodSafetyPortfolioData';
+            const ADMIN_PASSWORD = 'admin123'; // change this password to something better for production
+
+            // DOM elements
+            const adminLoginBtn = document.getElementById('adminLoginBtn');
+            const loginModal = document.getElementById('loginModal');
+            const loginPasswordInput = document.getElementById('adminPasswordInput');
+            const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+            const loginCancelBtn = document.getElementById('loginCancelBtn');
+            const loginError = document.getElementById('loginError');
+
+            let isAdmin = false;
+
+            /* Default placeholder data */
+            const defaultData = {
+                hero: {
+                    name: "Shilunjas Puthan Theruvil",
+                    jobTitle: "Food Safety & Hygiene Officer",
+                    tagline: "Leading HACCP implementation and regulatory compliance in 4-star hospitality operations | Abu Dhabi, UAE",
+                    profileImage: "https://res.cloudinary.com/dvk6rpyjp/image/upload/v1685691924/sample_profile_b85fiy.jpg"
+                },
+                about: {
+                    aboutMe: "Experienced Food Safety and Hygiene Officer working in a prestigious 4-star hotel in Abu Dhabi. Skilled in HACCP procedures, regulatory compliance, staff training, and maintaining the highest standards of hygiene and food safety to ensure guest satisfaction and operational excellence."
+                },
+                experience: [
+                    {
+                        company: "Al Manara Hotel & Resort, Abu Dhabi",
+                        role: "Food Safety & Hygiene Officer",
+                        dates: "Sep 2020 - Present",
+                        bullets: [
+                            "Implemented ISO 22000 and HACCP protocols leading to zero food safety violations in 3 years.",
+                            "Conducted over 120 training sessions for kitchen and service staff on hygiene compliance.",
+                            "Performed regular audits and inspections resulting in 95% improvement in health inspection scores."
+                        ]
+                    },
+                    {
+                        company: "Emirates Food Hygiene Consultants",
+                        role: "Junior Food Safety Auditor",
+                        dates: "Jun 2018 – Aug 2020",
+                        bullets: [
+                            "Supported auditing teams in more than 40 hotels and restaurants across UAE.",
+                            "Assisted in developing corrective action plans and follow-up inspections.",
+                            "Contributed to training programs on food safety best practices."
+                        ]
+                    }
+                ],
+                skills: [
+                    "HACCP Implementation",
+                    "ISO 22000 Standards",
+                    "Microbiological Testing",
+                    "Staff Training & Development",
+                    "Regulatory Compliance",
+                    "Audits & Inspections"
+                ],
+                certifications: [
+                    "Certified Food Safety Manager (CFSM), NEHA",
+                    "HACCP Training Certification, Dubai Municipality",
+                    "ISO 22000 Lead Auditor, SGS",
+                    "ServSafe Food Protection Manager Certification"
+                ],
+                projects: [
+                    {
+                        title: "HACCP Program Revamp at Al Manara Hotel",
+                        description: "Led a comprehensive update of the HACCP program which resulted in a 40% reduction in reported incidents.",
+                        link: "https://www.example.com/haccp-revamp"
+                    },
+                    {
+                        title: "Food Safety Training Modules",
+                        description: "Developed interactive training workshops adopted by multiple hotels in Abu Dhabi.",
+                        link: "https://www.example.com/training-modules"
+                    }
+                ],
+                contact: {
+                    // Contact form fields will not store data locally for privacy.
+                }
+            };
+
+            // Deep clone helper
+            function deepClone(obj) {
+                return JSON.parse(JSON.stringify(obj));
+            }
+
+            // Application data loaded from storage or default
+            let appData = loadData();
+
+            // Load data from localStorage or fallback to default
+            function loadData() {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    try {
+                        return JSON.parse(saved);
+                    } catch {
+                        return deepClone(defaultData);
+                    }
+                }
+                return deepClone(defaultData);
+            }
+
+            // Save data (only in Admin mode after editing)
+            function saveData() {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            }
+
+            // Update navigation active link on scroll
+            function updateNavActive() {
+                const links = document.querySelectorAll('nav a.nav-link');
+                let activeSet = false;
+                let scrollPos = window.scrollY + window.innerHeight / 3;
+                links.forEach(link => {
+                    const section = document.querySelector(link.hash);
+                    if (section) {
+                        const top = section.offsetTop;
+                        if (scrollPos >= top) activeSet = link;
+                    }
+                });
+                links.forEach(link => link.classList.remove('active'));
+                if (activeSet) activeSet.classList.add('active');
+            }
+
+            // Fade in elements on scroll
+            function fadeInOnScroll() {
+                const faders = document.querySelectorAll('.fade-in');
+                const windowBottom = window.innerHeight + window.scrollY;
+                faders.forEach(el => {
+                    if (el.offsetTop < windowBottom - 100) {
+                        el.classList.add('visible');
+                    }
+                });
+            }
+
+            // Editable Element Helpers
+            const editableSelector = '.editable';
+
+            // Functions for editing content inline
+            function enableEditing() {
+                document.body.classList.add('admin-mode');
+                // Enable contenteditable for all editable elements
+                document.querySelectorAll(editableSelector).forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                    el.setAttribute('tabindex', '0');
+                });
+                // Show admin "+ Add" and delete buttons
+                showAddButtons(true);
+                showDeleteButtons(true);
+                // Enable profile image upload
+                document.getElementById('profileImageInput').style.display = 'block';
+            }
+
+            function disableEditing() {
+                document.body.classList.remove('admin-mode');
+                document.querySelectorAll(editableSelector).forEach(el => {
+                    el.setAttribute('contenteditable', 'false');
+                    el.removeAttribute('tabindex');
+                });
+                showAddButtons(false);
+                showDeleteButtons(false);
+                document.getElementById('profileImageInput').style.display = 'none';
+            }
+
+            function showAddButtons(show) {
+                const addControls = document.querySelectorAll('.admin-controls');
+                addControls.forEach(ctrl => (ctrl.style.display = show ? 'flex' : 'none'));
+            }
+
+            function showDeleteButtons(show) {
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.style.display = show ? 'inline-flex' : 'none';
+                });
+            }
+
+            // Update appData on editable field change
+            function updateDataFromElement(el) {
+                const section = el.getAttribute('data-section');
+                const field = el.getAttribute('data-field');
+                if (!section || !field) return;
+
+                if (section === 'hero') {
+                    appData.hero[field] = el.innerText.trim();
+                } else if (section === 'about') {
+                    appData.about[field] = el.innerText.trim();
+                }
+            }
+
+            // Work Experience helpers
+            const workTimeline = document.getElementById('workTimeline');
+            const expAddControls = document.getElementById('expAddControls');
+            const addExperienceBtn = document.getElementById('addExperienceBtn');
+
+            // Skills helpers
+            const skillsContainer = document.getElementById('skillsContainer');
+            const skillsAddControls = document.getElementById('skillsAddControls');
+            const addSkillBtn = document.getElementById('addSkillBtn');
+
+            // Certifications helpers
+            const certsContainer = document.getElementById('certsContainer');
+            const certsAddControls = document.getElementById('certsAddControls');
+            const addCertBtn = document.getElementById('addCertBtn');
+
+            // Projects helpers
+            const projectsContainer = document.getElementById('projectsContainer');
+            const projectsAddControls = document.getElementById('projectsAddControls');
+            const addProjectBtn = document.getElementById('addProjectBtn');
+
+            // Profile Image Input
+            const profileImageInput = document.getElementById('profileImageInput');
+            const profileImageEl = document.getElementById('profileImage');
+
+
+            /* Load Profile Image */
+            function updateProfileImage(src) {
+                profileImageEl.src = src;
+                appData.hero.profileImage = src;
+                saveData();
+            }
+
+            /* Render everything */
+            function renderHero() {
+                document.querySelector('[data-section="hero"][data-field="name"]').innerText = appData.hero.name;
+                document.querySelector('[data-section="hero"][data-field="jobTitle"]').innerText = appData.hero.jobTitle;
+                document.querySelector('[data-section="hero"][data-field="tagline"]').innerText = appData.hero.tagline;
+                profileImageEl.src = appData.hero.profileImage || defaultData.hero.profileImage;
+            }
+
+            function renderAbout() {
+                document.querySelector('[data-section="about"][data-field="aboutMe"]').innerText = appData.about.aboutMe;
+            }
+
+            function createTimelineItem(item, index) {
+                // Wrapper article with editable content
+                const article = document.createElement('article');
+                article.className = 'timeline-item';
+                article.tabIndex = 0;
+
+                // Delete button for admin mode
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete-btn';
+                deleteBtn.title = 'Delete Experience';
+                deleteBtn.setAttribute('aria-label', 'Delete Experience');
+                deleteBtn.innerHTML = '&times;';
+                deleteBtn.style.position = 'absolute';
+                deleteBtn.style.top = '12px';
+                deleteBtn.style.right = '12px';
+                deleteBtn.style.display = 'none';
+
+                deleteBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (confirm('Delete this experience entry?')) {
+                        appData.experience.splice(index, 1);
+                        saveData();
+                        renderExperience();
+                    }
+                });
+                article.appendChild(deleteBtn);
+
+                const headerDiv = document.createElement('div');
+                headerDiv.className = 'timeline-header';
+
+                // Role
+                const roleEl = document.createElement('div');
+                roleEl.className = 'role editable';
+                roleEl.dataset.section = 'experience';
+                roleEl.dataset.field = 'role';
+                roleEl.contentEditable = false;
+                roleEl.tabIndex = 0;
+                roleEl.textContent = item.role;
+
+                // Dates
+                const datesEl = document.createElement('div');
+                datesEl.className = 'dates editable';
+                datesEl.dataset.section = 'experience';
+                datesEl.dataset.field = 'dates';
+                datesEl.contentEditable = false;
+                datesEl.tabIndex = 0;
+                datesEl.textContent = item.dates;
+
+                headerDiv.appendChild(roleEl);
+                headerDiv.appendChild(datesEl);
+
+                // Company
+                const companyEl = document.createElement('div');
+                companyEl.className = 'company editable';
+                companyEl.dataset.section = 'experience';
+                companyEl.dataset.field = 'company';
+                companyEl.contentEditable = false;
+                companyEl.tabIndex = 0;
+                companyEl.textContent = item.company;
+
+                // Bullets (list)
+                const ul = document.createElement('ul');
+                ul.className = 'details-list';
+
+                item.bullets.forEach((bullet, bi) => {
+                    const li = document.createElement('li');
+                    li.className = 'editable';
+                    li.dataset.section = 'experience';
+                    li.dataset.field = 'bullets';
+                    li.dataset.bulletIndex = bi;
+                    li.contentEditable = false;
+                    li.tabIndex = 0;
+                    li.textContent = bullet;
+                    ul.appendChild(li);
+                });
+
+                // Admin add bullet button
+                if (isAdmin) {
+                    const addBulletBtn = document.createElement('button');
+                    addBulletBtn.className = 'admin-btn';
+                    addBulletBtn.style.marginTop = '8px';
+                    addBulletBtn.textContent = '+ Add Bullet Point';
+                    addBulletBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        appData.experience[index].bullets.push('New bullet point');
+                        saveData();
+                        renderExperience();
+                        // Focus new bullet point
+                        setTimeout(() => {
+                            const tlItems = document.querySelectorAll('.timeline-item');
+                            const latestItem = tlItems[index];
+                            if (latestItem) {
+                                const bullets = latestItem.querySelectorAll('ul.details-list li');
+                                if (bullets.length) {
+                                    bullets[bullets.length - 1].focus();
+                                }
+                            }
+                        }, 150);
+                    });
+                    article.appendChild(addBulletBtn);
+                }
+
+                article.appendChild(headerDiv);
+                article.appendChild(companyEl);
+                article.appendChild(ul);
+
+                // Set admin styles & attributes if admin mode enabled
+                if (isAdmin) {
+                    article.classList.add('admin-edit');
+                    roleEl.setAttribute('contenteditable', 'true');
+                    datesEl.setAttribute('contenteditable', 'true');
+                    companyEl.setAttribute('contenteditable', 'true');
+                    ul.querySelectorAll('li').forEach(li => li.setAttribute('contenteditable', 'true'));
+                    deleteBtn.style.display = 'inline-flex';
+                } else {
+                    roleEl.setAttribute('contenteditable', 'false');
+                    datesEl.setAttribute('contenteditable', 'false');
+                    companyEl.setAttribute('contenteditable', 'false');
+                    ul.querySelectorAll('li').forEach(li => li.setAttribute('contenteditable', 'false'));
+                    deleteBtn.style.display = 'none';
+                    if (article.querySelector('.admin-btn')) {
+                        article.querySelector('.admin-btn').remove();
+                    }
+                }
+
+                // Attach input handlers for saving edits
+                [roleEl, datesEl, companyEl, ...ul.querySelectorAll('li')].forEach(el => {
+                    el.oninput = () => {
+                        if (el.dataset.field === 'bullets') {
+                            const bulletIndex = Number(el.dataset.bulletIndex);
+                            appData.experience[index].bullets[bulletIndex] = el.innerText.trim();
+                        } else {
+                            appData.experience[index][el.dataset.field] = el.innerText.trim();
+                        }
+                        saveData();
+                    };
+                });
+
+                return article;
+            }
+
+            function renderExperience() {
+                workTimeline.innerHTML = '';
+                if (appData.experience.length === 0 && isAdmin) {
+                    const p = document.createElement('p');
+                    p.textContent = "No experience loaded. Use '+ Add New Experience' button below to add.";
+                    workTimeline.appendChild(p);
+                }
+                appData.experience.forEach((item, index) => {
+                    const timelineItem = createTimelineItem(item, index);
+                    workTimeline.appendChild(timelineItem);
+                });
+                fadeInOnScroll();
+            }
+
+            /* Skills badges */
+            function createSkillBadge(skill, index) {
+                const badge = document.createElement('div');
+                badge.className = 'badge';
+                badge.textContent = skill;
+
+                if (isAdmin) {
+                    badge.setAttribute('contenteditable', 'true');
+                    badge.dataset.section = 'skills';
+                    badge.dataset.index = index;
+
+                    // Delete button
+                    const del = document.createElement('button');
+                    del.type = 'button';
+                    del.className = 'delete-btn';
+                    del.title = 'Delete Skill';
+                    del.textContent = '×';
+                    del.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        if (confirm(`Delete skill "${skill}"?`)) {
+                            appData.skills.splice(index, 1);
+                            saveData();
+                            renderSkills();
+                        }
+                    });
+                    badge.appendChild(del);
+
+                    badge.addEventListener('input', () => {
+                        appData.skills[index] = badge.innerText.replace('×', '').trim();
+                        saveData();
+                    });
+                    badge.style.userSelect = 'text';
+                } else {
+                    badge.setAttribute('contenteditable', 'false');
+                    badge.style.userSelect = 'none';
+                }
+
+                return badge;
+            }
+
+            function renderSkills() {
+                skillsContainer.innerHTML = '';
+                if (appData.skills.length === 0 && isAdmin) {
+                    const p = document.createElement('p');
+                    p.textContent = "No skills loaded. Use '+ Add New Skill' button below to add.";
+                    p.style.textAlign = 'center';
+                    p.style.color = 'var(--gray)';
+                    skillsContainer.appendChild(p);
+                }
+                appData.skills.forEach((skill, index) => {
+                    const badge = createSkillBadge(skill, index);
+                    skillsContainer.appendChild(badge);
+                });
+            }
+
+            /* Certifications cards */
+            function createCertCard(cert, index) {
+                const card = document.createElement('div');
+                card.className = 'cert-card';
+                card.textContent = cert;
+
+                if (isAdmin) {
+                    card.setAttribute('contenteditable', 'true');
+                    card.dataset.section = 'certifications';
+                    card.dataset.index = index;
+
+                    const del = document.createElement('button');
+                    del.type = 'button';
+                    del.className = 'delete-btn';
+                    del.title = 'Delete Certification';
+                    del.textContent = '×';
+                    del.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        if (confirm(`Delete certification "${cert}"?`)) {
+                            appData.certifications.splice(index, 1);
+                            saveData();
+                            renderCertifications();
+                        }
+                    });
+                    card.appendChild(del);
+
+                    card.addEventListener('input', () => {
+                        appData.certifications[index] = card.innerText.replace('×', '').trim();
+                        saveData();
+                    });
+                    card.style.userSelect = 'text';
+                } else {
+                    card.setAttribute('contenteditable', 'false');
+                    card.style.userSelect = 'none';
+                }
+
+                return card;
+            }
+
+            function renderCertifications() {
+                certsContainer.innerHTML = '';
+                if (appData.certifications.length === 0 && isAdmin) {
+                    const p = document.createElement('p');
+                    p.textContent = "No certifications loaded. Use '+ Add New Certification' button below to add.";
+                    p.style.textAlign = 'center';
+                    p.style.color = 'var(--gray)';
+                    certsContainer.appendChild(p);
+                }
+                appData.certifications.forEach((cert, index) => {
+                    const card = createCertCard(cert, index);
+                    certsContainer.appendChild(card);
+                });
+            }
+
+            /* Projects */
+            function createProjectCard(project, index) {
+                const card = document.createElement('div');
+                card.className = 'project-card';
+                card.tabIndex = 0;
+
+                if (isAdmin) {
+                    card.setAttribute('contenteditable', 'false');
+                } else {
+                    card.setAttribute('contenteditable', 'false');
+                }
+
+                // Delete Button
+                const del = document.createElement('button');
+                del.className = 'delete-btn';
+                del.title = 'Delete Project';
+                del.ariaLabel = 'Delete Project';
+                del.textContent = '×';
+                del.style.position = 'absolute';
+                del.style.top = '12px';
+                del.style.right = '12px';
+                del.style.display = 'none';
+
+                del.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (confirm(`Delete project "${project.title}"?`)) {
+                        appData.projects.splice(index, 1);
+                        saveData();
+                        renderProjects();
+                    }
+                });
+
+                card.appendChild(del);
+
+                // Title
+                const title = document.createElement('h3');
+                title.className = 'project-title editable';
+                title.dataset.section = 'projects';
+                title.dataset.field = 'title';
+                title.dataset.index = index;
+                title.contentEditable = false;
+                title.tabIndex = 0;
+                title.textContent = project.title;
+
+                // Description
+                const desc = document.createElement('p');
+                desc.className = 'project-desc editable';
+                desc.dataset.section = 'projects';
+                desc.dataset.field = 'description';
+                desc.dataset.index = index;
+                desc.contentEditable = false;
+                desc.tabIndex = 0;
+                desc.textContent = project.description;
+
+                // Link
+                const link = document.createElement('a');
+                link.className = 'project-link editable';
+                link.dataset.section = 'projects';
+                link.dataset.field = 'link';
+                link.dataset.index = index;
+                link.contentEditable = false;
+                link.tabIndex = 0;
+                link.href = project.link;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = project.link;
+
+                card.appendChild(title);
+                card.appendChild(desc);
+                card.appendChild(link);
+
+                if (isAdmin) {
+                    card.classList.add('admin-edit');
+                    title.setAttribute('contenteditable', 'true');
+                    desc.setAttribute('contenteditable', 'true');
+                    link.setAttribute('contenteditable', 'true');
+                    del.style.display = 'inline-flex';
+
+                    [title, desc, link].forEach(el => {
+                        el.style.userSelect = 'text';
+                        el.addEventListener('input', () => {
+                            // Save changes to appData
+                            const i = Number(el.dataset.index);
+                            const field = el.dataset.field;
+                            if (field === 'link') {
+                                appData.projects[i].link = el.textContent.trim();
+                            } else if (field === 'title') {
+                                appData.projects[i].title = el.textContent.trim();
+                            } else if (field === 'description') {
+                                appData.projects[i].description = el.textContent.trim();
+                            }
+                            saveData();
+                            renderProjects(); // re-render for link updates
+                        });
+                    });
+                } else {
+                    [title, desc, link].forEach(el => {
+                        el.setAttribute('contenteditable', 'false');
+                        el.style.userSelect = 'none';
+                    });
+                }
+
+                return card;
+            }
+
+            function renderProjects() {
+                projectsContainer.innerHTML = '';
+                if (appData.projects.length === 0 && isAdmin) {
+                    const p = document.createElement('p');
+                    p.textContent = "No projects loaded. Use '+ Add New Project' button below to add.";
+                    p.style.textAlign = 'center';
+                    p.style.color = 'var(--gray)';
+                    projectsContainer.appendChild(p);
+                }
+                appData.projects.forEach((project, index) => {
+                    const card = createProjectCard(project, index);
+                    projectsContainer.appendChild(card);
+                });
+            }
+
+            /* Render all */
+            function renderAll() {
+                renderHero();
+                renderAbout();
+                renderExperience();
+                renderSkills();
+                renderCertifications();
+                renderProjects();
+
+                if (isAdmin) enableEditing();
+                else disableEditing();
+            }
+
+            // Handle profile image upload
+            profileImageInput.addEventListener('change', async evt => {
+                const file = evt.target.files[0];
+                if (!file) return;
+
+                if (!file.type.startsWith('image/')) {
+                    alert('Please upload a valid image file.');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = e => {
+                    updateProfileImage(e.target.result);
+                    renderHero();
+                };
+                reader.readAsDataURL(file);
+                evt.target.value = ''; // clear input for next upload
+            });
+
+            // Admin Login Handling
+            adminLoginBtn.addEventListener('click', () => {
+                loginError.textContent = '';
+                loginPasswordInput.value = '';
+                loginModal.style.display = 'flex';
+                loginPasswordInput.focus();
+            });
+
+            loginCancelBtn.addEventListener('click', () => {
+                loginModal.style.display = 'none';
+                loginPasswordInput.value = '';
+                loginError.textContent = '';
+            });
+
+            loginSubmitBtn.addEventListener('click', () => {
+                const pwd = loginPasswordInput.value.trim();
+                if (pwd === ADMIN_PASSWORD) {
+                    loginModal.style.display = 'none';
+                    loginPasswordInput.value = '';
+                    loginError.textContent = '';
+                    isAdmin = true;
+                    enableEditing();
+                    renderAll();
+                    alert('You are now in Admin/Edit mode.\nRemember to click "Save Changes" before leaving.');
+                    addSaveButton();
+                } else {
+                    loginError.textContent = 'Incorrect password.';
+                }
+            });
+
+            // Close modal on outside click or Escape
+            loginModal.addEventListener('click', (e) => {
+                if (e.target === loginModal) {
+                    loginModal.style.display = 'none';
+                    loginPasswordInput.value = '';
+                    loginError.textContent = '';
+                }
+            });
+
+            window.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && loginModal.style.display === 'flex') {
+                    loginModal.style.display = 'none';
+                    loginPasswordInput.value = '';
+                    loginError.textContent = '';
+                }
+            });
+
+            // Nav link click to smooth scroll adjustment
+            document.querySelectorAll('nav a.nav-link').forEach(link => {
+                link.addEventListener('click', e => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        const offsetTop = targetSection.offsetTop - 70; // navbar height + padding
+                        window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // Scroll handlers
+            window.addEventListener('scroll', () => {
+                updateNavActive();
+                fadeInOnScroll();
+            });
+
+            // Save Changes button for admin mode
+            function addSaveButton() {
+                if (document.getElementById('adminSaveBtn')) return; // Already present
+                const btn = document.createElement('button');
+                btn.id = 'adminSaveBtn';
+                btn.className = 'admin-btn';
+                btn.textContent = 'Save Changes';
+                btn.style.position = 'fixed';
+                btn.style.bottom = '20px';
+                btn.style.right = '20px';
+                btn.style.zIndex = '10001';
+                btn.style.fontSize = '1rem';
+                btn.style.borderRadius = '30px';
+                btn.style.boxShadow = '0 10px 25px rgba(212,175,55,0.6)';
+                document.body.appendChild(btn);
+
+                btn.addEventListener('click', () => {
+                    // Save editable hero and about sections content
+
+                    // hero
+                    const heroName = document.querySelector('[data-section="hero"][data-field="name"]');
+                    const heroJob = document.querySelector('[data-section="hero"][data-field="jobTitle"]');
+                    const heroTagline = document.querySelector('[data-section="hero"][data-field="tagline"]');
+                    if (heroName && heroJob && heroTagline) {
+                        appData.hero.name = heroName.innerText.trim();
+                        appData.hero.jobTitle = heroJob.innerText.trim();
+                        appData.hero.tagline = heroTagline.innerText.trim();
+                    }
+                    const aboutMeEl = document.querySelector('[data-section="about"][data-field="aboutMe"]');
+                    if (aboutMeEl) {
+                        appData.about.aboutMe = aboutMeEl.innerText.trim();
+                    }
+
+                    saveData();
+                    alert('Changes saved locally and will persist on page reload.');
+                });
+            }
+
+            // Add handlers to add new experience, skills, certifications, projects
+            addExperienceBtn.addEventListener('click', () => {
+                appData.experience.push({
+                    company: "New Company",
+                    role: "New Role",
+                    dates: "Start - End",
+                    bullets: ["New bullet point..."]
+                });
+                saveData();
+                renderExperience();
+            });
+
+            addSkillBtn.addEventListener('click', () => {
+                appData.skills.push("New Skill");
+                saveData();
+                renderSkills();
+            });
+
+            addCertBtn.addEventListener('click', () => {
+                appData.certifications.push("New Certification");
+                saveData();
+                renderCertifications();
+            });
+
+            addProjectBtn.addEventListener('click', () => {
+                appData.projects.push({
+                    title: "New Project Title",
+                    description: "Description here...",
+                    link: "https://example.com"
+                });
+                saveData();
+                renderProjects();
+            });
+
+            // Editable profile image click handler triggers input
+            profileImageEl.addEventListener('click', () => {
+                if (!isAdmin) return;
+                profileImageInput.click();
+            });
+
+            // Keyboard accessibility for profile image upload via Enter and Space keys handled on label
+
+            // Initialize visibility effects on load
+            window.addEventListener('load', () => {
+                fadeInOnScroll();
+                updateNavActive();
+                renderAll();
+            });
+
+        })();
+    </script>
+</body>
+
+</html>
